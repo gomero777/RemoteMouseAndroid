@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_deep">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Заголовок -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="4dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="R E M O T E // M O U S E"
+            android:textColor="@color/cyan_primary"
+            android:textSize="18sp"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:letterSpacing="0.05" />
+    </LinearLayout>
+
+    <!-- Статус -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_panel"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="14dp">
+
+        <View
+            android:id="@+id/statusDot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:background="@drawable/dot_status" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="ОТКЛЮЧЕНО"
+            android:textColor="@color/text_secondary"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:letterSpacing="0.03" />
+    </LinearLayout>
+
+    <!-- Подключение -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_panel"
+        android:layout_marginBottom="14dp">
+
+        <Button
+            android:id="@+id/btnAutoFind"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_button_primary"
+            android:textColor="@color/bg_deep"
+            android:textAllCaps="false"
+            android:text="⟲ Найти ПК автоматически" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="10dp">
+
+            <EditText
+                android:id="@+id/etIp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:background="@drawable/bg_edittext"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:hint="IP ПК (вручную)"
+                android:inputType="text" />
+
+            <EditText
+                android:id="@+id/etPort"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_edittext"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:hint="Порт"
+                android:text="5555"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/btnConnect"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_button"
+                android:textColor="@color/cyan_primary"
+                android:textAllCaps="false"
+                android:text="Connect" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Тачпад -->
+    <TextView style="@style/SectionLabel" android:text="ТАЧПАД" />
+    <FrameLayout
+        android:id="@+id/touchpad"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_touchpad">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="ПАЛЕЦ = курсор, тап = клик\n2 ПАЛЬЦА вверх/вниз = скролл\nСВЕДИ/РАЗВЕДИ = зум"
+            android:textColor="@color/text_secondary"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:letterSpacing="0.03" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <Button
+            android:id="@+id/btnScrollUp"
+            style="@style/HudButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="Scroll ▲" />
+
+        <Button
+            android:id="@+id/btnScrollDown"
+            style="@style/HudButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="Scroll ▼" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp">
+
+        <Button
+            android:id="@+id/btnLeftClick"
+            style="@style/HudButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="Левая" />
+
+        <Button
+            android:id="@+id/btnRightClick"
+            style="@style/HudButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="Правая" />
+    </LinearLayout>
+
+    <!-- Gyro mouse -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_panel"
+        android:layout_marginTop="14dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="GYRO-MOUSE (наклон телефона)"
+            android:textColor="@color/text_primary"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:letterSpacing="0.02" />
+
+        <Switch
+            android:id="@+id/switchGyro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <!-- Клавиатура -->
+    <TextView style="@style/SectionLabel" android:text="КЛАВИАТУРА" android:layout_marginTop="18dp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp">
+
+        <EditText
+            android:id="@+id/etKeyboard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/bg_edittext"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:hint="Печатать на ПК..."
+            android:inputType="text" />
+
+        <Button
+            android:id="@+id/btnSendText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_button_primary"
+            android:textColor="@color/bg_deep"
+            android:textAllCaps="false"
+            android:text="Отправить" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp">
+
+        <Button android:id="@+id/btnKeyEnter" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:text="Enter" />
+        <Button android:id="@+id/btnKeyBackspace" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="⌫" />
+        <Button android:id="@+id/btnKeySpace" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Space" />
+    </LinearLayout>
+
+    <!-- Горячие клавиши -->
+    <TextView style="@style/SectionLabel" android:text="ГОРЯЧИЕ КЛАВИШИ" android:layout_marginTop="18dp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp">
+        <Button android:id="@+id/btnHkCopy" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:text="Copy" />
+        <Button android:id="@+id/btnHkPaste" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Paste" />
+        <Button android:id="@+id/btnHkCut" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Cut" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp">
+        <Button android:id="@+id/btnHkUndo" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:text="Undo" />
+        <Button android:id="@+id/btnHkRedo" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Redo" />
+        <Button android:id="@+id/btnHkSave" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Save" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp">
+        <Button android:id="@+id/btnHkAltTab" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:text="Alt+Tab" />
+        <Button android:id="@+id/btnHkWinD" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Рабочий стол" />
+        <Button android:id="@+id/btnHkAltF4" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Alt+F4" />
+    </LinearLayout>
+
+    <!-- Буфер обмена -->
+    <TextView style="@style/SectionLabel" android:text="БУФЕР ОБМЕНА" android:layout_marginTop="18dp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp">
+
+        <Button
+            android:id="@+id/btnClipboardGet"
+            style="@style/HudButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="⇩ Забрать с ПК" />
+
+        <Button
+            android:id="@+id/btnClipboardSend"
+            style="@style/HudButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="⇧ Отправить на ПК" />
+    </LinearLayout>
+
+    <!-- Приложения -->
+    <TextView style="@style/SectionLabel" android:text="ПРИЛОЖЕНИЯ НА ПК" android:layout_marginTop="18dp" />
+    <Button
+        android:id="@+id/btnShowApps"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_button"
+        android:textColor="@color/cyan_primary"
+        android:textAllCaps="false"
+        android:text="▤ Показать активные окна" />
+
+    <!-- Медиа -->
+    <TextView style="@style/SectionLabel" android:text="МЕДИА" android:layout_marginTop="18dp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp">
+        <Button android:id="@+id/btnMediaPrev" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:text="⏮" />
+        <Button android:id="@+id/btnMediaPlayPause" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="⏯" />
+        <Button android:id="@+id/btnMediaNext" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="⏭" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp">
+        <Button android:id="@+id/btnVolDown" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:text="Vol -" />
+        <Button android:id="@+id/btnMute" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Mute" />
+        <Button android:id="@+id/btnVolUp" style="@style/HudButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="4dp" android:text="Vol +" />
+    </LinearLayout>
+
+    <!-- Питание -->
+    <TextView style="@style/SectionLabel" android:text="ПИТАНИЕ" android:layout_marginTop="18dp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="28dp">
+
+        <Button
+            android:id="@+id/btnSleep"
+            style="@style/HudButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="Сон" />
+
+        <Button
+            android:id="@+id/btnRestart"
+            style="@style/HudButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="Рестарт" />
+
+        <Button
+            android:id="@+id/btnShutdown"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_button_danger"
+            android:textColor="@color/danger"
+            android:textAllCaps="false"
+            android:text="Выкл" />
+    </LinearLayout>
+
+</LinearLayout>
+</ScrollView>
